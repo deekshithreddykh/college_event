@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+
+<html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Campus Fest 2026 | Event Registration</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f8fafc;
+        color: #111827;
+        line-height: 1.6;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================== */
+
+    .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .nav-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 16px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 22px;
+        font-weight: 800;
+        color: #2563eb;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #374151;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+        color: #2563eb;
+    }
+
+    .nav-btn {
+        background: #2563eb;
+        color: white !important;
+        padding: 10px 18px;
+        border-radius: 8px;
+    }
+
+    /* =========================
+       HERO
+    ========================== */
+
+    .hero {
+        min-height: 650px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 80px 20px;
+        background:
+            radial-gradient(circle at top left, #dbeafe, transparent 35%),
+            radial-gradient(circle at bottom right, #ede9fe, transparent 35%),
+            #ffffff;
+    }
+
+    .hero-content {
+        max-width: 850px;
+    }
+
+    .badge {
+        display: inline-block;
+        background: #eff6ff;
+        color: #2563eb;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 7vw, 76px);
+        line-height: 1.05;
+        margin-bottom: 25px;
+        letter-spacing: -3px;
+    }
+
+    .hero h1 span {
+        color: #2563eb;
+    }
+
+    .hero p {
+        max-width: 650px;
+        margin: auto;
+        color: #64748b;
+        font-size: 18px;
+    }
+
+    .hero-buttons {
+        margin-top: 35px;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        padding: 14px 25px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+
+    .primary-btn {
+        background: #2563eb;
+        color: white;
+    }
+
+    .primary-btn:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+    }
+
+    .secondary-btn {
+        background: white;
+        color: #111827;
+        border: 1px solid #d1d5db;
+    }
+
+    .secondary-btn:hover {
+        border-color: #2563eb;
+        color: #2563eb;
+    }
+
+    /* =========================
+       SECTION
+    ========================== */
+
+    .section {
+        max-width: 1200px;
+        margin: auto;
+        padding: 90px 25px;
+    }
+
+    .section-heading {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .section-heading h2 {
+        font-size: 40px;
+        margin-bottom: 12px;
+    }
+
+    .section-heading p {
+        color: #64748b;
+    }
+
+    /* =========================
+       EVENTS
+    ========================== */
+
+    .events-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .event-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+        padding: 25px;
+        transition: 0.3s;
+        box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .event-card:hover {
+        transform: translateY(-6px);
+        border-color: #bfdbfe;
+        box-shadow: 0 15px 35px rgba(37, 99, 235, 0.12);
+    }
+
+    .event-icon {
+        width: 55px;
+        height: 55px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eff6ff;
+        border-radius: 14px;
+        font-size: 26px;
+        margin-bottom: 20px;
+    }
+
+    .event-card h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .event-card p {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    .event-info {
+        border-top: 1px solid #e5e7eb;
+        padding-top: 15px;
+        font-size: 13px;
+        color: #475569;
+    }
+
+    .event-info div {
+        margin-bottom: 7px;
+    }
+
+    /* =========================
+       HIGHLIGHTS
+    ========================== */
+
+    .highlights {
+        background: #111827;
+        color: white;
+    }
+
+    .highlight-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 75px 25px;
+    }
+
+    .highlight-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        text-align: center;
+    }
+
+    .highlight-item h3 {
+        font-size: 35px;
+        margin-bottom: 5px;
+    }
+
+    .highlight-item p {
+        color: #cbd5e1;
+    }
+
+    /* =========================
+       REGISTRATION
+    ========================== */
+
+    .registration-section {
+        background: #f8fafc;
+    }
+
+    .registration-box {
+        max-width: 850px;
+        margin: auto;
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 15px 40px rgba(15, 23, 42, 0.06);
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .full-width {
+        grid-column: 1 / -1;
+    }
+
+    label {
+        font-size: 14px;
+        font-weight: 700;
+        color: #374151;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #d1d5db;
+        border-radius: 9px;
+        outline: none;
+        font-size: 15px;
+        background: white;
+        transition: 0.3s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .checkbox-group input {
+        width: auto;
+    }
+
+    .register-btn {
+        width: 100%;
+        margin-top: 10px;
+        padding: 15px;
+        border: none;
+        border-radius: 10px;
+        background: #2563eb;
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .register-btn:hover {
+        background: #1d4ed8;
+    }
+
+    /* =========================
+       SUCCESS MESSAGE
+    ========================== */
+
+    .success-message {
+        display: none;
+        margin-top: 25px;
+        padding: 18px;
+        border-radius: 10px;
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        color: #047857;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+
+    footer {
+        background: #0f172a;
+        color: white;
+        text-align: center;
+        padding: 35px 20px;
+    }
+
+    footer p {
+        color: #94a3b8;
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================== */
+
+    @media (max-width: 1000px) {
+        .events-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .highlight-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+        }
+    }
+
+    @media (max-width: 700px) {
+
+        .nav-links {
+            display: none;
+        }
+
+        .hero {
+            min-height: 550px;
+        }
+
+        .hero h1 {
+            letter-spacing: -2px;
+        }
+
+        .section {
+            padding: 65px 20px;
+        }
+
+        .section-heading h2 {
+            font-size: 32px;
+        }
+
+        .events-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .highlight-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .full-width {
+            grid-column: auto;
+        }
+
+        .registration-box {
+            padding: 25px 20px;
+        }
+    }
+
+    @media (max-width: 450px) {
+
+        .highlight-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            width: 100%;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION
+========================== -->
+
+<nav class="navbar">
+    <div class="nav-container">
+
+        <div class="logo">
+            CAMPUS FEST
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#about">About</a></li>
+            <li>
+                <a href="#register" class="nav-btn">
+                    Register
+                </a>
+            </li>
+        </ul>
+
+    </div>
+</nav>
+
+
+<!-- =========================
+     HERO
+========================== -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            COLLEGE EVENT 2026
+        </div>
+
+        <h1>
+            Innovate. Compete.
+            <span>Celebrate.</span>
+        </h1>
+
+        <p>
+            Join our college's biggest technical and cultural event.
+            Participate in exciting competitions, workshops, hackathons
+            and project showcases.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#register" class="primary-btn">
+                Register Now
+            </a>
+
+            <a href="#events" class="secondary-btn">
+                Explore Events
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     EVENTS
+========================== -->
+
+<section class="section" id="events">
+
+    <div class="section-heading">
+
+        <h2>Events & Competitions</h2>
+
+        <p>
+            Choose your event and showcase your skills.
+        </p>
+
+    </div>
+
+
+    <div class="events-grid">
+
+        <!-- Event 1 -->
+
+        <div class="event-card">
+
+            <div class="event-icon">
+                💻
+            </div>
+
+            <h3>Coding Competition</h3>
+
+            <p>
+                Test your programming skills by solving
+                challenging coding problems.
+            </p>
+
+            <div class="event-info">
+                <div>📅 20 August 2026</div>
+                <div>⏰ 10:00 AM</div>
+                <div>👥 Individual</div>
+            </div>
+
+        </div>
+
+
+        <!-- Event 2 -->
+
+        <div class="event-card">
+
+            <div class="event-icon">
+                🤖
+            </div>
+
+            <h3>AI & ML Workshop</h3>
+
+            <p>
+                Learn the fundamentals of Artificial Intelligence
+                and Machine Learning.
+            </p>
+
+            <div class="event-info">
+                <div>📅 21 August 2026</div>
+                <div>⏰ 11:00 AM</div>
+                <div>👥 Open for all</div>
+            </div>
+
+        </div>
+
+
+        <!-- Event 3 -->
+
+        <div class="event-card">
+
+            <div class="event-icon">
+                🚀
+            </div>
+
+            <h3>Mini Hackathon</h3>
+
+            <p>
+                Build an innovative solution to a real-world
+                problem within a limited time.
+            </p>
+
+            <div class="event-info">
+                <div>📅 22 August 2026</div>
+                <div>⏰ 9:00 AM</div>
+                <div>👥 2–4 Members</div>
+            </div>
+
+        </div>
+
+
+        <!-- Event 4 -->
+
+        <div class="event-card">
+
+            <div class="event-icon">
+                🧠
+            </div>
+
+            <h3>Technical Quiz</h3>
+
+            <p>
+                Challenge yourself with questions from
+                technology, programming and IT.
+            </p>
+
+            <div class="event-info">
+                <div>📅 22 August 2026</div>
+                <div>⏰ 2:00 PM</div>
+                <div>👥 Individual</div>
+            </div>
+
+        </div>
+
+
+        <!-- Event 5 -->
+
+        <div class="event-card">
+
+            <div class="event-icon">
+                🎨
+            </div>
+
+            <h3>UI/UX Design Challenge</h3>
+
+            <p>
+                Create a beautiful and user-friendly interface
+                for a given problem statement.
+            </p>
+
+            <div class="event-info">
+                <div>📅 23 August 2026</div>
+                <div>⏰ 10:00 AM</div>
+                <div>👥 Individual</div>
+            </div>
+
+        </div>
+
+
+        <!-- Event 6 -->
+
+        <div class="event-card">
+
+            <div class="event-icon">
+                📊
+            </div>
+
+            <h3>Project Expo</h3>
+
+            <p>
+                Present your innovative academic or personal
+                project to students and judges.
+            </p>
+
+            <div class="event-info">
+                <div>📅 23 August 2026</div>
+                <div>⏰ 11:00 AM</div>
+                <div>👥 1–4 Members</div>
+            </div>
+
+        </div>
+
+
+        <!-- Event 7 -->
+
+        <div class="event-card">
+
+            <div class="event-icon">
+                🎤
+            </div>
+
+            <h3>Tech Talk</h3>
+
+            <p>
+                Listen to industry experts discuss emerging
+                technologies and career opportunities.
+            </p>
+
+            <div class="event-info">
+                <div>📅 24 August 2026</div>
+                <div>⏰ 10:30 AM</div>
+                <div>👥 Open for all</div>
+            </div>
+
+        </div>
+
+
+        <!-- Event 8 -->
+
+        <div class="event-card">
+
+            <div class="event-icon">
+                🎮
+            </div>
+
+            <h3>Gaming Competition</h3>
+
+            <p>
+                Compete with other students in an exciting
+                gaming tournament.
+            </p>
+
+            <div class="event-info">
+                <div>📅 24 August 2026</div>
+                <div>⏰ 2:00 PM</div>
+                <div>👥 Team Event</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     EVENT HIGHLIGHTS
+========================== -->
+
+<section class="highlights" id="about">
+
+    <div class="highlight-container">
+
+        <div class="highlight-grid">
+
+            <div class="highlight-item">
+                <h3>8+</h3>
+                <p>Events</p>
+            </div>
+
+            <div class="highlight-item">
+                <h3>500+</h3>
+                <p>Participants</p>
+            </div>
+
+            <div class="highlight-item">
+                <h3>20+</h3>
+                <p>Prizes</p>
+            </div>
+
+            <div class="highlight-item">
+                <h3>3</h3>
+                <p>Event Days</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     REGISTRATION
+========================== -->
+
+<section class="section registration-section" id="register">
+
+    <div class="section-heading">
+
+        <h2>Event Registration</h2>
+
+        <p>
+            Fill in your details to register for the event.
+        </p>
+
+    </div>
+
+
+    <div class="registration-box">
+
+        <form id="registrationForm">
+
+            <div class="form-grid">
+
+                <!-- Name -->
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Full Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Email -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address *
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Phone -->
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number *
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter phone number"
+                        pattern="[0-9]{10}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- College -->
+
+                <div class="form-group">
+
+                    <label for="college">
+                        College Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="college"
+                        placeholder="Enter college name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- USN -->
+
+                <div class="form-group">
+
+                    <label for="usn">
+                        USN / Student ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="usn"
+                        placeholder="Enter USN / Student ID"
+                    >
+
+                </div>
+
+
+                <!-- Department -->
+
+                <div class="form-group">
+
+                    <label for="department">
+                        Department *
+                    </label>
+
+                    <select id="department" required>
+
+                        <option value="">
+                            Select Department
+                        </option>
+
+                        <option>BCA</option>
+                        <option>BBA</option>
+                        <option>B.Com</option>
+                        <option>MCA</option>
+                        <option>MBA</option>
+                        <option>Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Year -->
+
+                <div class="form-group">
+
+                    <label for="year">
+                        Year / Semester *
+                    </label>
+
+                    <select id="year" required>
+
+                        <option value="">
+                            Select Year
+                        </option>
+
+                        <option>1st Year</option>
+                        <option>2nd Year</option>
+                        <option>3rd Year</option>
+                        <option>4th Year</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Event -->
+
+                <div class="form-group">
+
+                    <label for="event">
+                        Select Event *
+                    </label>
+
+                    <select id="event" required>
+
+                        <option value="">
+                            Choose an event
+                        </option>
+
+                        <option>Coding Competition</option>
+                        <option>AI & ML Workshop</option>
+                        <option>Mini Hackathon</option>
+                        <option>Technical Quiz</option>
+                        <option>UI/UX Design Challenge</option>
+                        <option>Project Expo</option>
+                        <option>Tech Talk</option>
+                        <option>Gaming Competition</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Team -->
+
+                <div class="form-group full-width">
+
+                    <label for="team">
+                        Team Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="team"
+                        placeholder="Enter team name if applicable"
+                    >
+
+                </div>
+
+
+                <!-- Message -->
+
+                <div class="form-group full-width">
+
+                    <label for="message">
+                        Additional Information
+                    </label>
+
+                    <textarea
+                        id="message"
+                        placeholder="Enter any additional information..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Agreement -->
+
+                <div class="form-group full-width">
+
+                    <div class="checkbox-group">
+
+                        <input
+                            type="checkbox"
+                            id="agreement"
+                            required
+                        >
+
+                        <label for="agreement">
+                            I confirm that the information provided is correct.
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="register-btn"
+            >
+                Complete Registration
+            </button>
+
+
+            <div
+                class="success-message"
+                id="successMessage"
+            >
+                Registration submitted successfully!
+                We look forward to seeing you at Campus Fest 2026.
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================== -->
+
+<footer>
+
+    <strong>
+        CAMPUS FEST 2026
+    </strong>
+
+    <p>
+        College Technical & Cultural Event
+    </p>
+
+    <p>
+        © 2026 Campus Fest. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================== -->
+
+<script>
+
+const registrationForm =
+    document.getElementById("registrationForm");
+
+const successMessage =
+    document.getElementById("successMessage");
+
+registrationForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        college: document.getElementById("college").value,
+        usn: document.getElementById("usn").value,
+        department: document.getElementById("department").value,
+        year: document.getElementById("year").value,
+        event: document.getElementById("event").value,
+        team: document.getElementById("team").value,
+        message: document.getElementById("message").value
+    };
+
+    try {
+
+        const response = await fetch("/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+
+            successMessage.style.display = "block";
+
+            registrationForm.reset();
+
+            successMessage.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Something went wrong. Please try again.");
+
+    }
+
+});
+
+</script>
+</body> </html>
+
+
+
